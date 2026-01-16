@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Gta SA Mods Hub</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز مودات GTA San Andreas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- قسم التصميم CSS --- */
+        :root {
+            --primary-color: #ff9800; /* اللون البرتقالي الأساسي */
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* رأس الصفحة (البانر) */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://wallpapercat.com/w/full/3/3/e/28-3840x2160-desktop-4k-grand-theft-auto-san-andreas-wallpaper.jpg'); 
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #ccc;
+        }
+
+        /* قسم التحكم (البحث والفلترة) */
+        .controls {
+            margin: 40px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box input {
+            padding: 15px 25px;
+            width: 350px;
+            border-radius: 30px;
+            border: 2px solid #333;
+            background-color: #222;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .filter-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #222;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover, .btn.active {
+            background: var(--primary-color);
+            color: black;
+            font-weight: bold;
+        }
+
+        /* شبكة المودات */
+        .mods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .mod-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #333;
+        }
+
+        .mod-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .mod-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .mod-info {
+            padding: 20px;
+        }
+
+        .mod-category {
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .mod-title {
+            font-size: 1.3rem;
+            margin: 10px 0;
+        }
+
+        .mod-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+            height: 50px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            display: block;
+            text-align: center;
+            background: var(--primary-color);
+            color: black;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #e68a00;
+        }
+
+        footer {
+            background: #000;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        /* تحسينات للجوال */
+        @media (max-width: 768px) {
+            .search-box input { width: 100%; }
+            header h1 { font-size: 2rem; }
+        }
+  </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 id="mainTitle">GTA SA Mods Hub</h1>
+            <p id="subTitle">المكان الأفضل لتحميل أحدث المودات والإضافات</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن مود محدد...">
+            </div>
+            <div class="filter-btns">
+                <button class="btn active" onclick="filterMods('all', this)">الكل</button>
+                <button class="btn" onclick="filterMods('cars', this)">سيارات</button>
+                <button class="btn" onclick="filterMods('graphics', this)">جرافيك</button>
+                <button class="btn" onclick="filterMods('cleo', this)">CLEO</button>
+                <button class="btn" onclick="filterMods('Edits', this)">تعديلات</button>
+                <button class="btn" onclick="filterMods('skins', this)">سكنات</button>
+            </div>
+        </section>
+
+        <main id="modsContainer" class="mods-grid">
+            </main>
+    </div>
+
+    <footer>
+        <p>© 2024 جميع الحقوق محفوظة - موقع مودات سان اندرياس</p>
+    </footer>
+
+    <script>
+        /* --- قسم البيانات JavaScript --- */
+        // هنا يمكنك تعديل الروابط والأسماء والصور
+        const modsData = [
+            {
+                id: 1,
+                title: "سيارة تويوتا",
+                category: "cars",
+                image: "https://www.gtainside.com/downloads/picr/2025-12/thb_1766779594_Grand%20Theft%20Auto%20%20San%20Andreas%20Super-Resolution%202025.12.26%20-%2017.11.03.69.jpg",
+                description: "سيارة تويوتا واقعية جداً بجودة HD.",
+                downloadLink: "https://www.mediafire.com/file/lpwcurk82ba06ds/Toyota_GR_Yaris_Rocket_Bunny_Pandem_2021_by_Nb7_Project.rar/file"
+            },
+            {
+                id: 2,
+                title: "مود طائرة ايرانية",
+                category: "cars",
+                image: "https://www.gtainside.com/downloads/picr/2025-12/1767001146_3.jpg",
+                description: "طائرة حربية ايرانية بدقة عالية",
+                downloadLink: "https://www.mediafire.com/file/m4d82umq6apb7qb/1767001146_ch-47-chinook-iriaf-islamic-republic-of.zip/file"
+            },
+            {
+                id: 3,
+                title: "RZL Trainer",
+                category: "cleo",
+                image: "https://www.gtainside.com/downloads/picr/2025-04/thb_1744742994__RZL-Trainer%20Cover.jpg",
+                description: "سهولة في تنشيط الغش فقط بنقرة زر F2.",
+                downloadLink: "https://www.mediafire.com/file/tjnznfs030lubpf/RZL-Trainer_v5.0.0.rar/file"
+            },
+            {    
+                
+                id: 4,
+                title: "مود الجرافيك الواقعية",
+                category: "graphics",
+                image: "https://www.gtainside.com/downloads/picr/2025-12/thb_1764709958_enb%202025_11_29%2003_19_57_89.jpg",
+                description: "تحسين شكل الجرافيك في جميع انحاء خريطة سان اندرياس",
+                downloadLink: "https://www.mediafire.com/file/232wicoytjky8kz/sa-vf-main.zip/file"
+            },
+            {    
+                
+                id: 5,
+                title: "مود ازالة الفتيات الغير المحتشمات",
+                category: "skins",
+                image: "https://www.gtainside.com/downloads/picr/2023-04/1681327808_freedoom.jpg",
+                description: "مود يزيل كل الفتيات العاريات في اللعبة",
+                downloadLink: "https://www.mediafire.com/file/a9w4xafqql8kigk/1681327808_remove+bad+girls+in+gta+san+andreas+thefire1.rar/file"
+            },
+            {    
+                
+                id: 6,
+                title: "مود ازالة كل المحرمات",
+                category: "Edits",
+                image: "https://www.gtainside.com/downloads/picr/2023-08/1692975220_1692928988_gallery9.jpg",
+                description: "يزيل الصليب والتعري والمعاصي والمنكرات",
+                downloadLink: "https://www.mediafire.com/file/orgo0betpkivtmx/1709741375_Clean+game+includes+cleans.7z/file"
+            },
+            {    
+                
+                id: 7,
+                title: "Cleo 5 اخر اصدار",
+                category: "cleo",
+                image: "https://files.libertycity.net/download/gtasa_tools/thumbs/2024-05/cleo-5-alpha_1716845734_242970.webp",
+                description: "مثبت المودات كليو اخر اصدار",
+                downloadLink: "https://www.mediafire.com/file/t4l6w7c4sq4t9ok/SA.CLEO-v5.2.0+Silent_ASI_Loader.zip/file"
+            },
+            {    
+                
+                id: 8,
+                title: "DYOM ✮",
+                category: "cleo",
+                image: "https://files.libertycity.net/download/gtasa_tools/thumbs/2024-05/cleo-5-alpha_1716845734_242970.webp",
+                description: "افضل مود لإنشاء مهماتك الخاصة في سان اندرياس بسهولة",
+                downloadLink: "https://www.mediafire.com/file/n3hbfb1jdw13vus/DYOM_V810.zip/file"
+            },
+         
+        ];
+
+        // وظيفة عرض المودات
+        function renderMods(data) {
+            const container = document.getElementById('modsContainer');
+            container.innerHTML = '';
+
+            data.forEach(mod => {
+                const card = `
+                    <div class="mod-card">
+                        <img src="${mod.image}" alt="${mod.title}" class="mod-img">
+                        <div class="mod-info">
+                            <span class="mod-category">${mod.category}</span>
+                            <h3 class="mod-title">${mod.title}</h3>
+                            <p class="mod-desc">${mod.description}</p>
+                            <a href="${mod.downloadLink}" class="download-btn" target="_blank">تحميل المود</a>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // وظيفة البحث
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = modsData.filter(m => 
+                m.title.toLowerCase().includes(term) || 
+                m.description.toLowerCase().includes(term)
+            );
+            renderMods(filtered);
+        });
+
+        // وظيفة الفلترة
+        function filterMods(category, btn) {
+            // تحديث شكل الأزرار
+            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if(category === 'all') {
+                renderMods(modsData);
+            } else {
+                const filtered = modsData.filter(m => m.category === category);
+                renderMods(filtered);
+            }
+        }
+
+        // التشغيل عند فتح الصفحة
+        renderMods(modsData);
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
